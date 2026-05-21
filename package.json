@@ -1,0 +1,43 @@
+{
+  "name": "flowtoolkit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "export": "next build"
+  },
+  "dependencies": {
+    "@imgly/background-removal": "^1.5.5",
+    "@next/third-parties": "^16.2.6",
+    "file-saver": "^2.0.5",
+    "framer-motion": "^11.11.0",
+    "jsbarcode": "^3.11.6",
+    "jszip": "^3.10.1",
+    "next": "15.1.6",
+    "papaparse": "^5.4.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.8.69",
+    "qrcode": "^1.5.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-dropzone": "^14.3.5",
+    "react-image-crop": "^11.0.7",
+    "sql-formatter": "^15.4.10"
+  },
+  "devDependencies": {
+    "@types/file-saver": "^2.0.7",
+    "@types/jsbarcode": "^3.11.4",
+    "@types/node": "^22.9.0",
+    "@types/papaparse": "^5.3.15",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3"
+  }
+}

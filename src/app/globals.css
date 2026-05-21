@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 255 255 255;
+    --bg-soft: 248 250 252;
+    --ink: 11 15 20;
+    --ink-soft: 51 65 85;
+    --ink-mute: 100 116 139;
+    --line: 226 232 240;
+    --line-soft: 241 245 249;
+    --card: 255 255 255;
+  }
+  html.dark {
+    --bg: 11 15 20;
+    --bg-soft: 17 23 31;
+    --ink: 237 242 247;
+    --ink-soft: 203 213 225;
+    --ink-mute: 148 163 184;
+    --line: 30 41 59;
+    --line-soft: 22 31 45;
+    --card: 17 23 31;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: rgb(var(--bg));
+    color: rgb(var(--ink));
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background: rgba(24, 182, 198, 0.25);
+    color: rgb(var(--ink));
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--line));
+    border-radius: 16px;
+  }
+
+  .input-base {
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--line));
+    color: rgb(var(--ink));
+    @apply rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand transition;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition;
+    background-image: linear-gradient(135deg, #18B6C6 0%, #08777C 100%);
+    box-shadow: 0 6px 18px -8px rgba(24, 182, 198, 0.5);
+  }
+  .btn-brand:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-brand:active { transform: translateY(0); }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition;
+    background: rgb(var(--card));
+    border: 1px solid rgb(var(--line));
+    color: rgb(var(--ink-soft));
+  }
+  .btn-ghost:hover { border-color: #18B6C6; color: #18B6C6; }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+    background: rgba(24, 182, 198, 0.10);
+    color: #08777C;
+    border: 1px solid rgba(24, 182, 198, 0.22);
+  }
+  html.dark .chip { color: #5bd2dc; }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #18B6C6 0%, #08777C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+  .hover-lift:hover { transform: translateY(-2px); border-color: #18B6C6; box-shadow: 0 12px 28px -16px rgba(24,182,198,0.45); }
+}
+
+/* Flow background — animated lines */
+.flow-bg {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  mask-image: radial-gradient(ellipse at top, rgba(0,0,0,1), rgba(0,0,0,0) 70%);
+}
+.flow-bg svg { width: 100%; height: 100%; }
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -200; }
+}
+.flow-line { stroke-dasharray: 4 10; animation: flowDash 8s linear infinite; }
+
+/* Ad slot — reserved space, swap inner content with AdSense <ins> when ready */
+.ad-slot {
+  width: 100%;
+  min-height: 96px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed rgb(var(--line));
+  border-radius: 14px;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 8px, rgb(var(--line-soft)) 8px 9px);
+  color: rgb(var(--ink-mute));
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.ad-slot.side { min-height: 600px; }
+
+/* Hero — bespoke layered look (gradient orbs + grid + dotted ring) */
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 32px;
+  background:
+    radial-gradient(60% 80% at 12% 18%, rgba(24,182,198,0.22), transparent 60%),
+    radial-gradient(50% 70% at 92% 78%, rgba(8,119,124,0.22), transparent 60%),
+    linear-gradient(180deg, rgb(var(--card)) 0%, rgb(var(--bg-soft)) 100%);
+  border: 1px solid rgb(var(--line));
+}
+html.dark .hero-shell {
+  background:
+    radial-gradient(60% 80% at 12% 18%, rgba(24,182,198,0.18), transparent 60%),
+    radial-gradient(50% 70% at 92% 78%, rgba(8,119,124,0.18), transparent 60%),
+    linear-gradient(180deg, #0e141b 0%, #0b0f14 100%);
+}
+.hero-grid::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgb(var(--line)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line)) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.7), transparent 70%);
+  opacity: 0.55;
+}
+
+/* Orbiting ring */
+.ring-orbit {
+  position: absolute; width: 720px; height: 720px; border-radius: 9999px;
+  border: 1.5px dashed rgba(24,182,198,0.35);
+  animation: ringSpin 28s linear infinite;
+  pointer-events: none;
+}
+.ring-orbit::after {
+  content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+  width: 12px; height: 12px; border-radius: 9999px;
+  background: linear-gradient(135deg, #18B6C6, #08777C);
+  box-shadow: 0 0 24px rgba(24,182,198,0.7);
+}
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+
+/* Floating tool badges (decorative) */
+.float-card {
+  position: absolute;
+  background: rgb(var(--card));
+  border: 1px solid rgb(var(--line));
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(var(--ink-soft));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 30px -12px rgba(15,23,42,0.18);
+  backdrop-filter: blur(6px);
+  animation: floatY 6s ease-in-out infinite;
+}
+.float-card .dot { width: 6px; height: 6px; border-radius: 9999px; background: #10b981; }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Live ticker pulse */
+.live-pulse {
+  position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px;
+  background: #18B6C6;
+}
+.live-pulse::after {
+  content: ''; position: absolute; inset: -6px; border-radius: 9999px;
+  border: 2px solid rgba(24,182,198,0.45);
+  animation: pulseRing 1.8s ease-out infinite;
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #18B6C6; }
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
